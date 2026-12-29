@@ -16,4 +16,8 @@ OMNEX P4 is a development prototype for an ESP32-P4 touchscreen, integrating dev
 
 ## Areas of focus
 
-Embedded interfaces with ESP32, Arduino C++ and LVGL; device integration, serial communications and validation; P25 and Motorola APX communications; incident and emergency management; and AI automation.
+- Embedded interfaces: ESP32, Arduino C++ and LVGL
+- Device integration, serial communications and validation
+- P25 and Motorola APX communications
+- Incident and emergency management
+- AI automation
