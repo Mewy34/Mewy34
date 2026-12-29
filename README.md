@@ -17,14 +17,19 @@ I bring more than 12 years of first-responder and emergency-management experienc
 
 | Project | Focus | Status |
 | --- | --- | --- |
-| **OMNEX P4** | ESP32-P4 touchscreen interface, Arduino C++, LVGL and serial integration | Development prototype; private source |
+| [OMNEX P4](portfolio/omnex-p4/) | ESP32-P4 touchscreen interface, Arduino C++, LVGL and serial integration | Public source samples; development prototype |
+| [Inspection reconciliation prototype](portfolio/inspection-reconciliation/) | Python, local model, document extraction and reviewable exports | Public v1.2 source and fictional demo |
 | **Local AI agent workflow** | Windows, Node.js and local Ollama; specialist roles, source-based screening and human review | Working local prototype; private source |
 | [ESP32 CYD + LD2450](https://github.com/Mewy34/Esp32-cyd-locator) | Embedded display and indoor presence-sensing concept | Public design notes; firmware not published |
 | [NFL LED Display](https://github.com/Mewy34/nfl-led-sp) | LED sports-display exploration | Early project workspace |
 
 ### OMNEX P4: embedded interface prototype
 
-This project explores device settings, local storage and system status using an ESP32-P4 touchscreen with a separate ESP32 backend. Development documentation reports compilation, linking and automated model checks. Physical board validation remains outstanding; this is not a production release.
+This project explores device settings, local storage and system status using an ESP32-P4 touchscreen with a separate ESP32 backend. Development documentation reports compilation, linking and automated model checks. Physical board validation remains outstanding; this is not a production release. [Explore the latest recovered C++ modules, storage fix and validation notes](portfolio/omnex-p4/).
+
+### Inspection reconciliation prototype
+
+A local Python application that extracts labeled findings, compares records with CSV quote lists, and produces reviewable exports. [Explore the source and fictional demonstration](portfolio/inspection-reconciliation/).
 
 ### Local AI agent workflow
 

@@ -1,0 +1,4 @@
+report_id,finding_id,quote_id,status
+OM-2026-002,F-002,Q-109,Completed
+OM-2026-002,F005,Q-110,Closed
+OM-2026-002,F009,Q-118,Sent
