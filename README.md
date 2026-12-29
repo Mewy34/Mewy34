@@ -19,7 +19,7 @@ I bring more than 12 years of first-responder and emergency-management experienc
 | --- | --- | --- |
 | [OMNEX P4](portfolio/omnex-p4/) | ESP32-P4 touchscreen interface, Arduino C++, LVGL and serial integration | Public source samples; development prototype |
 | [Inspection reconciliation prototype](portfolio/inspection-reconciliation/) | Python, local model, document extraction and reviewable exports | Public v1.2 source and fictional demo |
-| **Local AI agent workflow** | Windows, Node.js and local Ollama; specialist roles, source-based screening and human review | Working local prototype; private source |
+| [Local AI agent workflow](portfolio/local-ai-research/) | Windows, Node.js and local Ollama; specialist roles, source-based screening and human review | Public research-mode source; tested local prototype |
 | [ESP32 CYD + LD2450](https://github.com/Mewy34/Esp32-cyd-locator) | Embedded display and indoor presence-sensing concept | Public design notes; firmware not published |
 | [NFL LED Display](https://github.com/Mewy34/nfl-led-sp) | LED sports-display exploration | Early project workspace |
 
@@ -33,7 +33,7 @@ A local Python application that extracts labeled findings, compares records with
 
 ### Local AI agent workflow
 
-A practical experiment in role-based AI automation, running locally on Windows. The workflow separates research, requirements review, draft generation and final human review. Live local model runs and public employer-feed discovery have been tested. External account actions and final submissions are not automated.
+A practical experiment in role-based AI automation, running locally on Windows. The workflow separates research, requirements review, draft generation and final human review. Live local model runs and public employer-feed discovery have been tested. External account actions and final submissions are not automated. [Explore the original research-mode source, example and actual model report](portfolio/local-ai-research/).
 
 ## Technical focus
 

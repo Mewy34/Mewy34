@@ -1,0 +1,53 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Macay | Research desk</title>
+<style>
+*{box-sizing:border-box}body{background:#edf2ee;color:#153f3b;font:16px/1.5 system-ui;margin:auto;padding:4%;max-width:960px}h1{font:48px Georgia;margin:8px 0}header{letter-spacing:3px;font:bold 12px monospace;color:#126359}article,details{background:white;border-radius:14px;padding:18px;margin:14px 0}textarea,select,button{font:inherit;padding:10px;border-radius:8px;border:1px solid #aac0b8}textarea{display:block;width:100%;margin:6px 0 14px}button{background:#105a50;color:white;cursor:pointer;margin:3px}button:disabled{opacity:.5}label,summary{font-weight:600}summary{cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}fieldset{border:0;padding:0;margin:0;min-width:0}small{display:block;margin:10px 0}
+</style>
+<header>MACAY / LOCAL AI</header><h1>Research desk</h1>
+Five roles � One local model � No automatic web search
+<fieldset id=panel><article><label>Ollama model <select id=model></select></label>
+<small>Start with the fictional example below or replace both fields. Paste public excerpts with source labels. Links alone are not read.</small>
+<label>Assignment<textarea id=brief maxlength=700 rows=2></textarea></label>
+<label>Public evidence<textarea id=sources maxlength=4500 rows=4></textarea></label>
+<details><summary>Edit the five roles</summary><div id=roles></div>Edits stay in this browser.</details>
+<button id=run disabled>Run team</button><button id=export disabled>Export n8n workflow</button>
+</article></fieldset><div role=status id=status>Checking Ollama...</div><progress id=progress max=5 value=0></progress>
+<button id=save hidden>Save report</button><div id=results></div>
+<script>
+const sample={
+  "brief": "Which fictional firm is cheaper relative to earnings? Show your math and name one thing to verify.",
+  "sources": "[A] Price $200,000. Claimed annual owner earnings $100,000. [B] Price $300,000. Claimed annual owner earnings $100,000. No independent records.",
+  "model": "qwen3:4b-instruct",
+  "reports": [],
+  "prompts": [
+    "Shortlist opportunities by price and seller claims. Cite evidence labels.",
+    "Your only job is demand and competition. Do not compare prices or earnings. Report what is known about customer demand and competitors, what is unknown and one practical verification step.",
+    "Calculate price divided by annual earnings for each candidate. Explain limitations.",
+    "Focus solely on challenging the claims. Do not rank deals. Give the most critical unverified assumption and exactly what would confirm it.",
+    "Review all four reports. Give a verdict, key numbers, uncertainties and next action."
+  ]
+}
+const names=['Opportunity Scout','Market Researcher','Financial Analyst','The Skeptic','Team Manager'],el=id=>document.getElementById(id)
+el('brief').value=sample.brief;el('sources').value=sample.sources
+names.forEach((n,i)=>{let l=document.createElement('label'),t=document.createElement('textarea');l.textContent=n;t.value=localStorage.getItem(n)||sample.prompts[i];t.oninput=()=>localStorage.setItem(n,t.value);l.append(t);el('roles').append(l)})
+fetch('/models').then(r=>r.json()).then(a=>{if(!a.length)throw Error();a.forEach(n=>el('model').add(new Option(n,n,false,n===sample.model)));el('run').disabled=el('export').disabled=false;el('status').textContent='Ready to run'}).catch(()=>el('status').textContent='Start Ollama and refresh this page.')
+function data(){return {model:el('model').value,brief:el('brief').value,sources:el('sources').value,prompts:[...el('roles').querySelectorAll('textarea')].map(t=>t.value),reports:[]}}
+function file(name,text){let a=document.createElement('a');a.download=name;a.href=URL.createObjectURL(new Blob([text]));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+el('run').onclick=async()=>{
+let d=data();el('panel').disabled=true;el('results').replaceChildren();el('save').hidden=true;el('progress').value=0
+try{for(let i=0;i<5;i++){
+el('status').textContent=(i+1)+'/5 � '+names[i]+' working...'
+d=await(await fetch('/step/'+i,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)})).json()
+if(d.error)throw Error(d.error)
+let a=document.createElement('article'),b=document.createElement('b'),p=document.createElement('pre');b.textContent=names[i];p.textContent=d.reports[i];a.append(b,p);el('results').prepend(a);el('progress').value=i+1
+}
+el('status').textContent='Complete � '+d.model+' � Save before leaving'
+el('save').hidden=false;el('save').onclick=()=>file('Research.txt',[new Date().toISOString(),d.model,d.brief,d.sources,...names.map((n,i)=>n+'\n'+d.reports[i])].join('\n\n'))
+}catch(e){el('status').textContent='Stopped � '+e.message}finally{el('panel').disabled=false}
+}
+el('export').onclick=()=>{
+let nodes=[{name:'Start',type:'n8n-nodes-base.manualTrigger',typeVersion:1,position:[0,0],parameters:{}}],connections={}
+names.forEach((name,i)=>{connections[nodes[i].name]={main:[[{node:name,type:'main',index:0}]]}
+nodes.push({name,type:'n8n-nodes-base.httpRequest',typeVersion:4.2,position:[220*(i+1),0],parameters:{method:'POST',url:'http://127.0.0.1:48761/step/'+i,sendBody:true,contentType:'raw',rawContentType:'application/json',body:i?'={{ JSON.stringify($json) }}':JSON.stringify(data()),options:{timeout:320000}}})})
+file('Team.json',JSON.stringify({name:'Macay Research',nodes,connections,active:false,settings:{executionOrder:'v1'}},null,2))}
+</script>
+

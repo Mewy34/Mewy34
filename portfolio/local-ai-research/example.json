@@ -1,0 +1,13 @@
+{
+  "brief": "Which fictional firm is cheaper relative to earnings? Show your math and name one thing to verify.",
+  "sources": "[A] Price $200,000. Claimed annual owner earnings $100,000. [B] Price $300,000. Claimed annual owner earnings $100,000. No independent records.",
+  "model": "qwen3:4b-instruct",
+  "reports": [],
+  "prompts": [
+    "Shortlist opportunities by price and seller claims. Cite evidence labels.",
+    "Your only job is demand and competition. Do not compare prices or earnings. Report what is known about customer demand and competitors, what is unknown and one practical verification step.",
+    "Calculate price divided by annual earnings for each candidate. Explain limitations.",
+    "Focus solely on challenging the claims. Do not rank deals. Give the most critical unverified assumption and exactly what would confirm it.",
+    "Review all four reports. Give a verdict, key numbers, uncertainties and next action."
+  ]
+}
